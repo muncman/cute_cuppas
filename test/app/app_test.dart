@@ -2,7 +2,7 @@
 // ignore_for_file: prefer_const_constructors
 
 import 'package:cute_cuppas/app/app.dart';
-import 'package:cute_cuppas/counter/counter.dart';
+import 'package:cute_cuppas/counter/counter_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
