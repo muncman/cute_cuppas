@@ -14,9 +14,13 @@ A Very Good Project created by Very Good CLI.
 
 **Welcome!**
 
-This is a coding exercise to display random coffee photos and allow the user to save off the ones they like. 
+This is a coding exercise to display random coffee photos and allow the user to save off the ones they like.
 
-It's been a long while since I coded in Flutter, but I tried to be thorough. 🧐 Still, there were _many_ things I did not spend time on, including --but not limited to-- a Welcome or About page, integration and golden tests, in-app persistence with a tab bar to see saved images, and a more original design. In the end, I think it is good enough to have a conversation about. ✅ 
+It's been a long while since I coded in Flutter, but I tried to be thorough. 🧐 Still, there were _many_ things I did not spend time on, including --but not limited to-- a Welcome or About page, integration and golden tests, in-app persistence with a tab bar to see saved images, and a more original design. In the end, I think it is good enough to have a conversation about. ✅
+
+Did I do things I didn't need to do? Probably. Do all the exception messages need to be localized? Maybe not.
+
+Also, did I get to 100% coverage? No. I kept an assert in that doesn't identify as covered. I left a `localeResolutionCallback` in from the template which has a line I didn't get covered (I'm not sure it is needed, but I opted to keep it since VGV had it in there -- would love to know how to cover it; maybe I'll revisit this for my own curiosity later). There's a handful of small, one liners or parts of tertiary statements that are not exercised by the tests.
 
 ### Dependencies
 
@@ -24,7 +28,7 @@ It's been a long while since I coded in Flutter, but I tried to be thorough. �
 - [Coffee API](https://coffee.alexflipnote.dev) for the images
 - [Dio](https://pub.dev/packages/dio) for networking
 - [BLoC](https://pub.dev/packages/bloc) (cubits) for business logic / state machine
-    - And related packages: [flutter_bloc](https://pub.dev/packages/flutter_bloc), [bloc_test](https://pub.dev/packages/bloc_test)
+  - And related packages: [flutter_bloc](https://pub.dev/packages/flutter_bloc), [bloc_test](https://pub.dev/packages/bloc_test)
 - [gal](https://pub.dev/packages/gal) for interacting with platform-specific photo libraries/galleries
 - [equatable](https://pub.dev/packages/equatable) to make my life easier
 - [intl](https://pub.dev/packages/intl) (with ARB files, and the path laid down by the VGV CLI) for localization of user-facing strings
