@@ -56,8 +56,8 @@ class App extends StatelessWidget {
         );
       },
       home: Builder(
-        builder: (context) {
-          final l10n = AppLocalizations.of(context);
+        builder: (ctx) {
+          final l10n = AppLocalizations.of(ctx);
           final apiErrorStrings = (
             malformed: l10n.loadMalformedMessage,
             status: l10n.loadStatusMessage,

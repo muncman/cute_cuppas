@@ -29,45 +29,26 @@ class CoffeeScreen extends StatelessWidget {
         }
       },
       child: BlocBuilder<CoffeeCubit, CoffeeState>(
-        builder: (context, state) {
+        builder: (ctx, state) {
           Widget body;
           if (state.loading) {
             body = const Center(child: CircularProgressIndicator());
           } else if (state.error != null) {
-            body = Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    state.error ?? l10n.loadFailureMessage,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    key: const Key('retryButton'),
-                    onPressed: () => context.read<CoffeeCubit>().load(),
-                    child: Text(l10n.retryLoadButtonTitle),
-                  ),
-                ],
-              ),
+            body = CoffeeErrorWidget(
+              error: state.error,
+              l10n: l10n,
+              onRetry: () => ctx.read<CoffeeCubit>().load(),
             );
           } else if (!state.loading && state.url != null) {
-            body = Center(
-              child: Semantics(
-                label: l10n.coffeeImageSemanticsLabel,
-                child: Image.network(
-                  state.url!,
-                  key: const Key('coffeeImage'),
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) =>
-                      const Icon(Icons.local_cafe, size: 64),
-                ),
-              ),
+            body = CoffeeImageWidget(
+              url: state.url!,
+              l10n: l10n,
             );
           } else {
             body = const SizedBox.shrink();
             assert(false, 'CoffeeScreen does not support state $state');
           }
+
           return Scaffold(
             appBar: AppBar(
               title: Text(l10n.coffeeAppBarTitle),
@@ -78,14 +59,14 @@ class CoffeeScreen extends StatelessWidget {
                     child: TextButton(
                       key: const Key('saveButton'),
                       onPressed: () {
-                        context.read<SaveImageCubit>().save(state.url!);
+                        ctx.read<SaveImageCubit>().save(state.url!);
                       },
                       style: TextButton.styleFrom(
                         foregroundColor: Theme.of(
-                          context,
+                          ctx,
                         ).colorScheme.onSecondaryContainer,
                         backgroundColor: Theme.of(
-                          context,
+                          ctx,
                         ).colorScheme.secondaryContainer,
                         textStyle: const TextStyle(fontWeight: FontWeight.bold),
                       ),
@@ -98,13 +79,73 @@ class CoffeeScreen extends StatelessWidget {
             floatingActionButton: (state.url != null)
                 ? FloatingActionButton(
                     key: const Key('newImageButton'),
-                    onPressed: () => context.read<CoffeeCubit>().load(),
+                    onPressed: () => ctx.read<CoffeeCubit>().load(),
                     tooltip: l10n.newImageButtonTitle,
                     child: const Icon(Icons.refresh),
                   )
                 : null,
           );
         },
+      ),
+    );
+  }
+}
+
+class CoffeeErrorWidget extends StatelessWidget {
+  const CoffeeErrorWidget({
+    required this.error,
+    required this.l10n,
+    required this.onRetry,
+    super.key,
+  });
+
+  final String? error;
+  final AppLocalizations l10n;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            error ?? l10n.loadFailureMessage,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            key: const Key('retryButton'),
+            onPressed: onRetry,
+            child: Text(l10n.retryLoadButtonTitle),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class CoffeeImageWidget extends StatelessWidget {
+  const CoffeeImageWidget({
+    required this.url,
+    required this.l10n,
+    super.key,
+  });
+
+  final String url;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Semantics(
+        label: l10n.coffeeImageSemanticsLabel,
+        child: Image.network(
+          url,
+          key: const Key('coffeeImage'),
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => const Icon(Icons.local_cafe, size: 64),
+        ),
       ),
     );
   }
