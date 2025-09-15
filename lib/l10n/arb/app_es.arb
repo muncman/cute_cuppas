@@ -19,5 +19,17 @@
   "coffeeImageSemanticsLabel": "imagen de café",
   "@coffeeImageSemanticsLabel": {
     "description": "Etiqueta de accesibilidad para la imagen de café"
+  },
+  "cuteButtonTitle": "¡Lindo!",
+  "@cuteButtonTitle": {
+    "description": "Título del botón que guarda la imagen en la galería de fotos"
+  },
+  "saveSuccessMessage": "¡Guardado esta linda en la galería de fotos!",
+  "@saveSuccessMessage": {
+    "description": "Mensaje mostrado cuando la imagen se guarda correctamente"
+  },
+  "saveFailureMessage": "No se pudo guardar la imagen.",
+  "@saveFailureMessage": {
+    "description": "Mensaje mostrado cuando falla el guardado de la imagen"
   }
 }

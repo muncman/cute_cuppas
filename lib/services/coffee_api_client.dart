@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 class CoffeeApiException implements Exception {
@@ -35,6 +36,25 @@ class CoffeeApiClient {
       throw CoffeeApiException(dioException.message ?? 'Network error.');
     } on CoffeeApiException {
       rethrow;
+    } catch (exception) {
+      throw CoffeeApiException('Unknown error: $exception');
+    }
+  }
+
+  Future<Uint8List> fetchImageBytes(String url) async {
+    try {
+      final response = await _dio.get<List<int>>(
+        url,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      if (response.statusCode == 200 && response.data != null) {
+        return Uint8List.fromList(response.data!);
+      }
+      throw CoffeeApiException(
+        'Failed to fetch image bytes: ${response.statusCode}',
+      );
+    } on DioException catch (dioException) {
+      throw CoffeeApiException(dioException.message ?? 'Network error.');
     } catch (exception) {
       throw CoffeeApiException('Unknown error: $exception');
     }

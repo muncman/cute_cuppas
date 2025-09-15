@@ -1,7 +1,9 @@
 import 'package:cute_cuppas/coffee/coffee_cubit.dart';
 import 'package:cute_cuppas/coffee/coffee_screen.dart';
+import 'package:cute_cuppas/coffee/save_image_cubit.dart';
 import 'package:cute_cuppas/l10n/l10n.dart';
 import 'package:cute_cuppas/services/coffee_api_client.dart';
+import 'package:cute_cuppas/services/photo_library_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -39,11 +41,21 @@ class App extends StatelessWidget {
       home: Builder(
         builder: (context) {
           final l10n = AppLocalizations.of(context);
-          return BlocProvider(
-            create: (_) => CoffeeCubit(
-              client: apiClient,
-              loadFailureMessage: l10n.loadFailureMessage,
-            ),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) => CoffeeCubit(
+                  client: apiClient,
+                  loadFailureMessage: l10n.loadFailureMessage,
+                ),
+              ),
+              BlocProvider(
+                create: (_) => SaveImageCubit(
+                  service: PhotoLibraryService(apiClient: apiClient),
+                  saveFailureMessage: l10n.saveFailureMessage,
+                ),
+              ),
+            ],
             child: const CoffeeScreen(),
           );
         },

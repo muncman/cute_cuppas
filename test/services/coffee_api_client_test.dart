@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:cute_cuppas/services/coffee_api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,11 +10,11 @@ class _MockDio extends Mock implements Dio {}
 void main() {
   group('CoffeeApiClient', () {
     late Dio dio;
-    late CoffeeApiClient client;
+    late CoffeeApiClient apiClient;
 
     setUp(() {
       dio = _MockDio();
-      client = CoffeeApiClient(dio);
+      apiClient = CoffeeApiClient(dio);
     });
 
     test('returns file url on 200 with valid JSON', () async {
@@ -29,7 +31,7 @@ void main() {
         ),
       );
 
-      final url = await client.getRandomImageUrl();
+      final url = await apiClient.getRandomImageUrl();
       expect(url, equals('https://vgv.com/coffee.jpg'));
     });
 
@@ -47,7 +49,7 @@ void main() {
         ),
       );
 
-      expect(client.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
+      expect(apiClient.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
     });
 
     test('throws on missing "file" key', () async {
@@ -64,7 +66,7 @@ void main() {
         ),
       );
 
-      expect(client.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
+      expect(apiClient.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
     });
 
     test('wraps DioException into CoffeeApiException', () async {
@@ -81,7 +83,7 @@ void main() {
         ),
       );
 
-      expect(client.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
+      expect(apiClient.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
     });
 
     test('wraps exception into CoffeeApiException', () async {
@@ -93,7 +95,7 @@ void main() {
       ).thenThrow(Exception('test fail'));
 
       expect(
-        client.getRandomImageUrl(),
+        apiClient.getRandomImageUrl(),
         throwsA(
           isA<CoffeeApiException>().having(
             (e) => e.message,
@@ -102,6 +104,89 @@ void main() {
           ),
         ),
       );
+    });
+
+    group('fetchImageBytes', () {
+      test('returns bytes on 200', () async {
+        final bytes = [1, 2, 3, 4];
+        when(
+          () => dio.get<List<int>>(
+            any(),
+            options: any(named: 'options'),
+          ),
+        ).thenAnswer(
+          (_) async => Response<List<int>>(
+            requestOptions: RequestOptions(),
+            statusCode: 200,
+            data: bytes,
+          ),
+        );
+
+        final result = await apiClient.fetchImageBytes(
+          'https://vgv.com/coffee.jpg',
+        );
+        expect(result, equals(Uint8List.fromList(bytes)));
+      });
+
+      test('throws on non-200', () async {
+        when(
+          () => dio.get<List<int>>(
+            any(),
+            options: any(named: 'options'),
+          ),
+        ).thenAnswer(
+          (_) async => Response<List<int>>(
+            requestOptions: RequestOptions(),
+            statusCode: 404,
+            data: [],
+          ),
+        );
+
+        expect(
+          apiClient.fetchImageBytes('https://vgv.com/coffee.jpg'),
+          throwsA(isA<CoffeeApiException>()),
+        );
+      });
+
+      test('wraps DioException into CoffeeApiException', () async {
+        when(
+          () => dio.get<List<int>>(
+            any(),
+            options: any(named: 'options'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(),
+            type: DioExceptionType.connectionTimeout,
+            message: 'timeout',
+          ),
+        );
+
+        expect(
+          apiClient.fetchImageBytes('https://vgv.com/coffee.jpg'),
+          throwsA(isA<CoffeeApiException>()),
+        );
+      });
+
+      test('wraps exception into CoffeeApiException', () async {
+        when(
+          () => dio.get<List<int>>(
+            any(),
+            options: any(named: 'options'),
+          ),
+        ).thenThrow(Exception('test exception'));
+
+        expect(
+          apiClient.fetchImageBytes('https://vgv.com/coffee.jpg'),
+          throwsA(
+            isA<CoffeeApiException>().having(
+              (e) => e.message,
+              'message',
+              contains('test exception'),
+            ),
+          ),
+        );
+      });
     });
 
     group('CoffeeApiException', () {

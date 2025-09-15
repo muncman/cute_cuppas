@@ -1,6 +1,10 @@
+import 'dart:typed_data';
+
 import 'package:cute_cuppas/coffee/coffee_cubit.dart';
 import 'package:cute_cuppas/services/coffee_api_client.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/pump_app.dart';
 
 class MockCoffeeApiClient implements CoffeeApiClient {
   MockCoffeeApiClient({this.imageUrl, this.shouldThrow = false});
@@ -13,18 +17,20 @@ class MockCoffeeApiClient implements CoffeeApiClient {
     if (shouldThrow) throw Exception('API error');
     return imageUrl ?? 'https://vgv.com/coffee.jpg';
   }
+
+  @override
+  Future<Uint8List> fetchImageBytes(String url) {
+    throw UnimplementedError();
+  }
 }
 
 void main() {
   group('CoffeeCubit', () {
     test('emits loading then image when load succeeds', () async {
-      final client = MockCoffeeApiClient(
+      final apiClient = MockCoffeeApiClient(
         imageUrl: 'https://vgv.com/coffee.png',
       );
-      final cubit = CoffeeCubit(
-        client: client,
-        loadFailureMessage: 'Failed to load',
-      );
+      final cubit = createTestCoffeeCubit(apiClient: apiClient);
       expect(
         cubit.state,
         isA<CoffeeState>().having((s) => s.loading, 'loading', true),
@@ -41,11 +47,8 @@ void main() {
     });
 
     test('emits loading then error when load fails', () async {
-      final client = MockCoffeeApiClient(shouldThrow: true);
-      final cubit = CoffeeCubit(
-        client: client,
-        loadFailureMessage: 'Failed to load',
-      );
+      final apiClient = MockCoffeeApiClient(shouldThrow: true);
+      final cubit = createTestCoffeeCubit(apiClient: apiClient);
       expect(
         cubit.state,
         isA<CoffeeState>().having((s) => s.loading, 'loading', true),
@@ -54,7 +57,7 @@ void main() {
         cubit.stream,
         emits(
           isA<CoffeeState>()
-              .having((s) => s.error, 'error', 'Failed to load')
+              .having((s) => s.error, 'error', coffeeApiClientFailureMessage)
               .having((s) => s.loading, 'loading', false),
         ),
       );

@@ -19,5 +19,17 @@
   "coffeeImageSemanticsLabel": "coffee image",
   "@coffeeImageSemanticsLabel": {
     "description": "Label for the coffee image for accessibility"
+  },
+  "cuteButtonTitle": "Cute!",
+  "@cuteButtonTitle": {
+    "description": "Title for the button that saves the image to the photo library"
+  },
+  "saveSuccessMessage": "Saved this cuppa to photo library!",
+  "@saveSuccessMessage": {
+    "description": "Message shown when image is saved successfully"
+  },
+  "saveFailureMessage": "Failed to save image.",
+  "@saveFailureMessage": {
+    "description": "Message shown when image saving fails"
   }
 }
