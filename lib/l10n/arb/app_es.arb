@@ -11,5 +11,13 @@
   "loadFailureMessage": "No se pudo cargar el café. Inténtalo de nuevo.",
   "@loadFailureMessage": {
     "description": "Mensaje mostrado cuando no se puede cargar el café"
+  },
+  "newImageButtonTitle": "Cargar nueva imagen",
+  "@newImageButtonTitle": {
+    "description": "T\u001etulo del bot\u001en para cargar una nueva imagen de caf\u001e"
+  },
+  "coffeeImageSemanticsLabel": "imagen de café",
+  "@coffeeImageSemanticsLabel": {
+    "description": "Etiqueta de accesibilidad para la imagen de café"
   }
 }

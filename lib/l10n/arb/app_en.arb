@@ -11,5 +11,13 @@
   "loadFailureMessage": "Failed to load coffee. Please try again.",
   "@loadFailureMessage": {
     "description": "Message shown when coffee cannot be loaded"
+  },
+  "newImageButtonTitle": "Load new image",
+  "@newImageButtonTitle": {
+    "description": "Title of the button to load a new coffee image"
+  },
+  "coffeeImageSemanticsLabel": "coffee image",
+  "@coffeeImageSemanticsLabel": {
+    "description": "Label for the coffee image for accessibility"
   }
 }

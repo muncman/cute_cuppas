@@ -32,10 +32,10 @@ class CoffeeScreen extends StatelessWidget {
               ],
             ),
           );
-        } else if (state.url != null) {
+        } else if (!state.loading && state.url != null) {
           body = Center(
             child: Semantics(
-              label: 'coffee-image',
+              label: l10n.coffeeImageSemanticsLabel,
               child: Image.network(
                 state.url!,
                 key: const Key('coffeeImage'),
@@ -52,6 +52,14 @@ class CoffeeScreen extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(title: Text(l10n.coffeeAppBarTitle)),
           body: body,
+          floatingActionButton: (state.url != null)
+              ? FloatingActionButton(
+                  key: const Key('newImageButton'),
+                  onPressed: () => context.read<CoffeeCubit>().load(),
+                  tooltip: l10n.newImageButtonTitle,
+                  child: const Icon(Icons.refresh),
+                )
+              : null,
         );
       },
     );
