@@ -1,7 +1,15 @@
 {
-    "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
-    }
+  "@@locale": "en",
+  "coffeeAppBarTitle": "Cute Cuppas",
+  "@coffeeAppBarTitle": {
+    "description": "Text shown in the AppBar of the Coffee Screen"
+  },
+  "retryLoadButtonTitle": "Retry",
+  "@retryLoadButtonTitle": {
+    "description": "Title of the Retry Load after Error button"
+  },
+  "loadFailureMessage": "Failed to load coffee. Please try again.",
+  "@loadFailureMessage": {
+    "description": "Message shown when coffee cannot be loaded"
+  }
 }

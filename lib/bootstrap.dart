@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
+import 'package:cute_cuppas/network/coffee_api_client.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 
 class AppBlocObserver extends BlocObserver {
@@ -20,14 +22,30 @@ class AppBlocObserver extends BlocObserver {
   }
 }
 
-Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
+Future<void> bootstrap(
+  FutureOr<Widget> Function({required CoffeeApiClient apiClient}) builder,
+) async {
   FlutterError.onError = (details) {
     log(details.exceptionAsString(), stackTrace: details.stack);
   };
 
-  Bloc.observer = const AppBlocObserver();
+  Future<CoffeeApiClient> setupApiClient() async {
+    Bloc.observer = const AppBlocObserver();
+    final dio = Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 8),
+        receiveTimeout: const Duration(seconds: 8),
+      ),
+    );
+    return CoffeeApiClient(dio);
+  }
 
-  // Add cross-flavor configuration here
-
-  runApp(await builder());
+  await runZonedGuarded(
+    () async {
+      final apiClient = await setupApiClient();
+      runApp(await builder(apiClient: apiClient));
+    },
+    (error, stackTrace) =>
+        log('Bootstrap Error: $error', stackTrace: stackTrace),
+  );
 }

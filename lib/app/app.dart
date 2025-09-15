@@ -1,22 +1,40 @@
-import 'package:cute_cuppas/counter/counter_page.dart';
+import 'package:cute_cuppas/coffee/coffee_screen.dart';
 import 'package:cute_cuppas/l10n/l10n.dart';
+import 'package:cute_cuppas/network/coffee_api_client.dart';
 import 'package:flutter/material.dart';
 
 class App extends StatelessWidget {
-  const App({super.key});
+  const App({
+    required this.apiClient,
+    this.locale,
+    super.key,
+  });
+
+  final CoffeeApiClient apiClient;
+  final Locale? locale;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Cute Cuppas',
       theme: ThemeData(
         appBarTheme: AppBarTheme(
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         ),
         useMaterial3: true,
       ),
+      darkTheme: ThemeData.dark(useMaterial3: true),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const CounterPage(),
+      locale: locale,
+      localeResolutionCallback: (locale, supported) {
+        if (locale == null) return supported.first;
+        return supported.firstWhere(
+          (it) => it.languageCode == locale.languageCode,
+          orElse: () => const Locale('en'),
+        );
+      },
+      home: CoffeeScreen(client: apiClient),
     );
   }
 }

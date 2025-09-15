@@ -1,7 +1,15 @@
 {
-    "@@locale": "es",
-    "counterAppBarTitle": "Contador",
-    "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
-    }
+  "@@locale": "es",
+  "coffeeAppBarTitle": "Café Lindo",
+  "@coffeeAppBarTitle": {
+    "description": "Texto mostrado en la AppBar de la pantalla de café lindo"
+  },
+  "retryLoadButtonTitle": "Reintentar",
+  "@retryLoadButtonTitle": {
+    "description": "Título del botón Reintentar carga después de un error"
+  },
+  "loadFailureMessage": "No se pudo cargar el café. Inténtalo de nuevo.",
+  "@loadFailureMessage": {
+    "description": "Mensaje mostrado cuando no se puede cargar el café"
+  }
 }
