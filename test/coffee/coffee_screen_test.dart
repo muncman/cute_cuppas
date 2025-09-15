@@ -52,7 +52,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('coffeeImage')), findsOneWidget);
       expect(find.byKey(const Key('newImageButton')), findsOneWidget);
-      expect(find.byKey(const Key('cuteButton')), findsOneWidget);
+      expect(find.byKey(const Key('saveButton')), findsOneWidget);
     });
 
     testWidgets('shows error and retries successfully', (tester) async {
@@ -131,8 +131,8 @@ void main() {
       );
 
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('cuteButton')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('cuteButton')));
+      expect(find.byKey(const Key('saveButton')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('saveButton')));
       controller.add(const SaveImageState(success: true));
       await tester.pumpAndSettle();
       expect(find.byType(SnackBar), findsOneWidget);
@@ -174,8 +174,8 @@ void main() {
         );
 
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('cuteButton')), findsOneWidget);
-        await tester.tap(find.byKey(const Key('cuteButton')));
+        expect(find.byKey(const Key('saveButton')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('saveButton')));
         controller.add(const SaveImageState(success: false));
         await tester.pumpAndSettle();
         expect(find.byType(SnackBar), findsOneWidget);

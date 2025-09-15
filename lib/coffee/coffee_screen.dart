@@ -73,12 +73,24 @@ class CoffeeScreen extends StatelessWidget {
               title: Text(l10n.coffeeAppBarTitle),
               actions: [
                 if (state.url != null)
-                  TextButton(
-                    key: const Key('cuteButton'),
-                    onPressed: () {
-                      context.read<SaveImageCubit>().save(state.url!);
-                    },
-                    child: Text(l10n.cuteButtonTitle),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: TextButton(
+                      key: const Key('saveButton'),
+                      onPressed: () {
+                        context.read<SaveImageCubit>().save(state.url!);
+                      },
+                      style: TextButton.styleFrom(
+                        foregroundColor: Theme.of(
+                          context,
+                        ).colorScheme.onSecondaryContainer,
+                        backgroundColor: Theme.of(
+                          context,
+                        ).colorScheme.secondaryContainer,
+                        textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      child: Text(l10n.cuteButtonTitle),
+                    ),
                   ),
               ],
             ),

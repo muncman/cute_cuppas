@@ -20,15 +20,31 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const seedBrown = Color(0xFF6F4E37);
+
     return MaterialApp(
       title: 'Cute Cuppas',
       theme: ThemeData(
-        appBarTheme: AppBarTheme(
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seedBrown,
         ),
         useMaterial3: true,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: seedBrown,
+          foregroundColor: Colors.white,
+        ),
       ),
-      darkTheme: ThemeData.dark(useMaterial3: true),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seedBrown,
+          brightness: Brightness.dark,
+        ),
+        useMaterial3: true,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: seedBrown,
+          foregroundColor: Colors.white,
+        ),
+      ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: locale,
