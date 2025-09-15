@@ -4,26 +4,36 @@
 import 'package:cute_cuppas/app/app.dart';
 import 'package:cute_cuppas/coffee/coffee_screen.dart';
 import 'package:cute_cuppas/l10n/gen/app_localizations.dart';
-import 'package:cute_cuppas/services/coffee_api_client.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockCoffeeApiClient extends Mock implements CoffeeApiClient {}
+class _MockDio extends Mock implements Dio {}
 
 void main() {
-  late MockCoffeeApiClient apiClient;
+  late Dio dio;
 
   setUp(() {
-    apiClient = MockCoffeeApiClient();
-    when<Future<String>>(
-      () => apiClient.getRandomImageUrl(),
-    ).thenAnswer((_) async => 'https://test.url/image.jpg');
+    dio = _MockDio();
+
+    when(
+      () => dio.get<Map<String, dynamic>>(
+        any(),
+        options: any(named: 'options'),
+      ),
+    ).thenAnswer(
+      (_) async => Response<Map<String, dynamic>>(
+        requestOptions: RequestOptions(),
+        statusCode: 200,
+        data: {'file': 'https://vgv.com/coffee.png'},
+      ),
+    );
   });
 
   group('App', () {
     testWidgets('renders CoffeeScreen', (tester) async {
-      await tester.pumpWidget(App(apiClient: apiClient));
+      await tester.pumpWidget(App(dio: dio));
       await tester.pumpAndSettle();
       expect(find.byType(CoffeeScreen), findsOneWidget);
     });
@@ -36,7 +46,7 @@ void main() {
         tester,
       ) async {
         await tester.pumpWidget(
-          App(apiClient: apiClient, locale: Locale('xx')),
+          App(dio: dio, locale: Locale('xx')),
         );
         await tester.pumpAndSettle();
         final context = tester.element(find.byType(CoffeeScreen));

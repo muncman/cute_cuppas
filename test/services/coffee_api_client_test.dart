@@ -14,7 +14,15 @@ void main() {
 
     setUp(() {
       dio = _MockDio();
-      apiClient = CoffeeApiClient(dio);
+      apiClient = CoffeeApiClient(
+        dio,
+        errorStrings: (
+          malformed: 'Malformed response.',
+          status: 'Unexpected status',
+          network: 'Network error',
+          unexpected: 'Unexpected error',
+        ),
+      );
     });
 
     test('returns file url on 200 with valid JSON', () async {
@@ -49,7 +57,16 @@ void main() {
         ),
       );
 
-      expect(apiClient.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
+      expect(
+        apiClient.getRandomImageUrl(),
+        throwsA(
+          isA<CoffeeApiException>().having(
+            (e) => e.message,
+            'message',
+            contains('Unexpected status'),
+          ),
+        ),
+      );
     });
 
     test('throws on missing "file" key', () async {
@@ -66,7 +83,16 @@ void main() {
         ),
       );
 
-      expect(apiClient.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
+      expect(
+        apiClient.getRandomImageUrl(),
+        throwsA(
+          isA<CoffeeApiException>().having(
+            (e) => e.message,
+            'message',
+            contains('Malformed response.'),
+          ),
+        ),
+      );
     });
 
     test('wraps DioException into CoffeeApiException', () async {
@@ -83,7 +109,16 @@ void main() {
         ),
       );
 
-      expect(apiClient.getRandomImageUrl(), throwsA(isA<CoffeeApiException>()));
+      expect(
+        apiClient.getRandomImageUrl(),
+        throwsA(
+          isA<CoffeeApiException>().having(
+            (e) => e.message,
+            'message',
+            contains('Network error'),
+          ),
+        ),
+      );
     });
 
     test('wraps exception into CoffeeApiException', () async {
@@ -144,7 +179,13 @@ void main() {
 
         expect(
           apiClient.fetchImageBytes('https://vgv.com/coffee.jpg'),
-          throwsA(isA<CoffeeApiException>()),
+          throwsA(
+            isA<CoffeeApiException>().having(
+              (e) => e.message,
+              'message',
+              contains('Unexpected status'),
+            ),
+          ),
         );
       });
 
@@ -164,7 +205,13 @@ void main() {
 
         expect(
           apiClient.fetchImageBytes('https://vgv.com/coffee.jpg'),
-          throwsA(isA<CoffeeApiException>()),
+          throwsA(
+            isA<CoffeeApiException>().having(
+              (e) => e.message,
+              'message',
+              contains('Network error'),
+            ),
+          ),
         );
       });
 

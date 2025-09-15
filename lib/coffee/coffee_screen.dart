@@ -14,11 +14,17 @@ class CoffeeScreen extends StatelessWidget {
       listener: (context, saveState) {
         if (saveState.success ?? false) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.saveSuccessMessage)),
+            SnackBar(
+              content: Text(l10n.saveSuccessMessage),
+              duration: const Duration(seconds: 1),
+            ),
           );
         } else if (saveState.success == false) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.saveFailureMessage)),
+            SnackBar(
+              content: Text(l10n.saveFailureMessage),
+              duration: const Duration(seconds: 1),
+            ),
           );
         }
       },

@@ -36,14 +36,14 @@ class SaveImageCubit extends Cubit<SaveImageState> {
   Future<void> save(String url) async {
     emit(const SaveImageState(saving: true));
     final result = await service.saveImageFromUrl(url);
-    if (result) {
+    if (result is SaveSuccess) {
       emit(state.copyWith(saving: false, success: true));
     } else {
       emit(
         state.copyWith(
           saving: false,
           success: false,
-          error: saveFailureMessage,
+          error: (result is SaveFailure) ? result.message : saveFailureMessage,
         ),
       );
     }

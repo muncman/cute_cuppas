@@ -4,17 +4,18 @@ import 'package:cute_cuppas/coffee/save_image_cubit.dart';
 import 'package:cute_cuppas/l10n/l10n.dart';
 import 'package:cute_cuppas/services/coffee_api_client.dart';
 import 'package:cute_cuppas/services/photo_library_service.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class App extends StatelessWidget {
   const App({
-    required this.apiClient,
+    required this.dio,
     this.locale,
     super.key,
   });
 
-  final CoffeeApiClient apiClient;
+  final Dio dio;
   final Locale? locale;
 
   @override
@@ -41,6 +42,13 @@ class App extends StatelessWidget {
       home: Builder(
         builder: (context) {
           final l10n = AppLocalizations.of(context);
+          final apiErrorStrings = (
+            malformed: l10n.loadMalformedMessage,
+            status: l10n.loadStatusMessage,
+            network: l10n.loadNetworkMessage,
+            unexpected: l10n.loadUnexpectedMessage,
+          );
+          final apiClient = CoffeeApiClient(dio, errorStrings: apiErrorStrings);
           return MultiBlocProvider(
             providers: [
               BlocProvider(
@@ -51,7 +59,14 @@ class App extends StatelessWidget {
               ),
               BlocProvider(
                 create: (_) => SaveImageCubit(
-                  service: PhotoLibraryService(apiClient: apiClient),
+                  service: PhotoLibraryService(
+                    apiClient: apiClient,
+                    errorStrings: (
+                      download: l10n.saveFailureMessage,
+                      save: l10n.saveFailureMessage,
+                      unknown: l10n.saveFailureMessage,
+                    ),
+                  ),
                   saveFailureMessage: l10n.saveFailureMessage,
                 ),
               ),

@@ -1,6 +1,13 @@
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
+typedef CoffeeApiErrorStrings = ({
+  String malformed,
+  String status,
+  String network,
+  String unexpected,
+});
+
 class CoffeeApiException implements Exception {
   CoffeeApiException(this.message);
   final String message;
@@ -10,9 +17,10 @@ class CoffeeApiException implements Exception {
 }
 
 class CoffeeApiClient {
-  CoffeeApiClient(this._dio);
+  CoffeeApiClient(this._dio, {required this.errorStrings});
 
   final Dio _dio;
+  final CoffeeApiErrorStrings errorStrings;
 
   static const _baseUrl = 'https://coffee.alexflipnote.dev';
 
@@ -26,18 +34,20 @@ class CoffeeApiClient {
       if (response.statusCode == 200 && response.data != null) {
         final file = response.data!['file'] as String?;
         if (file == null || file.isEmpty) {
-          throw CoffeeApiException('Malformed response: missing "file".');
+          throw CoffeeApiException(errorStrings.malformed);
         }
         return file;
       }
 
-      throw CoffeeApiException('Unexpected status: ${response.statusCode}.');
-    } on DioException catch (dioException) {
-      throw CoffeeApiException(dioException.message ?? 'Network error.');
+      throw CoffeeApiException(
+        '${errorStrings.status}: ${response.statusCode}.',
+      );
+    } on DioException catch (e) {
+      throw CoffeeApiException('${errorStrings.network} ${e.message ?? ''}');
     } on CoffeeApiException {
       rethrow;
-    } catch (exception) {
-      throw CoffeeApiException('Unknown error: $exception');
+    } catch (e) {
+      throw CoffeeApiException('${errorStrings.unexpected}: $e');
     }
   }
 
@@ -51,12 +61,12 @@ class CoffeeApiClient {
         return Uint8List.fromList(response.data!);
       }
       throw CoffeeApiException(
-        'Failed to fetch image bytes: ${response.statusCode}',
+        '${errorStrings.status}: ${response.statusCode}',
       );
-    } on DioException catch (dioException) {
-      throw CoffeeApiException(dioException.message ?? 'Network error.');
-    } catch (exception) {
-      throw CoffeeApiException('Unknown error: $exception');
+    } on DioException catch (e) {
+      throw CoffeeApiException('${errorStrings.network} ${e.message ?? ''}');
+    } catch (e) {
+      throw CoffeeApiException('${errorStrings.unexpected}: $e');
     }
   }
 }

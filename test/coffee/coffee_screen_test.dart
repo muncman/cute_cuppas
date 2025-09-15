@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bloc_test/bloc_test.dart';
 import 'package:cute_cuppas/coffee/coffee_screen.dart';
 import 'package:cute_cuppas/coffee/save_image_cubit.dart';
 import 'package:cute_cuppas/services/coffee_api_client.dart';
@@ -12,19 +13,24 @@ import '../helpers/pump_app.dart';
 
 class _MockCoffeeApiClient extends Mock implements CoffeeApiClient {}
 
-class _MockSaveImageCubit extends Mock implements SaveImageCubit {}
+class _MockSaveImageCubit extends MockCubit<SaveImageState>
+    implements SaveImageCubit {}
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue('');
+  });
+
   group('CoffeeScreen', () {
     testWidgets('shows spinner then image on successful load', (tester) async {
       final apiClient = _MockCoffeeApiClient();
       final saveCubit = _MockSaveImageCubit();
 
-      when(() => saveCubit.state).thenReturn(const SaveImageState());
-
-      when(
-        () => saveCubit.stream,
-      ).thenAnswer((_) => const Stream<SaveImageState>.empty());
+      whenListen(
+        saveCubit,
+        const Stream<SaveImageState>.empty(),
+        initialState: const SaveImageState(),
+      );
 
       when(
         apiClient.getRandomImageUrl,
@@ -53,15 +59,13 @@ void main() {
       final apiClient = _MockCoffeeApiClient();
       final saveCubit = _MockSaveImageCubit();
 
-      when(() => saveCubit.state).thenReturn(const SaveImageState());
+      whenListen(
+        saveCubit,
+        const Stream<SaveImageState>.empty(),
+        initialState: const SaveImageState(),
+      );
 
-      when(
-        () => saveCubit.stream,
-      ).thenAnswer((_) => const Stream<SaveImageState>.empty());
-
-      when(
-        apiClient.getRandomImageUrl,
-      ).thenThrow(CoffeeApiException('sorry'));
+      when(apiClient.getRandomImageUrl).thenThrow(CoffeeApiException('sorry'));
 
       await tester.pumpApp(
         MultiBlocProvider(
@@ -82,9 +86,7 @@ void main() {
       );
       expect(find.byKey(const Key('retryButton')), findsOneWidget);
 
-      when(
-        apiClient.getRandomImageUrl,
-      ).thenAnswer((_) async {
+      when(apiClient.getRandomImageUrl).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 100));
         return 'https://vgv.com/coffee.jpg';
       });
@@ -101,13 +103,14 @@ void main() {
     ) async {
       final apiClient = _MockCoffeeApiClient();
       final saveCubit = _MockSaveImageCubit();
-
-      when(() => saveCubit.state).thenReturn(const SaveImageState());
-
       final controller = StreamController<SaveImageState>.broadcast();
       addTearDown(controller.close);
 
-      when(() => saveCubit.stream).thenAnswer((_) => controller.stream);
+      whenListen(
+        saveCubit,
+        controller.stream,
+        initialState: const SaveImageState(),
+      );
 
       when(() => saveCubit.save(any<String>())).thenAnswer((_) async {});
 
@@ -143,13 +146,14 @@ void main() {
       ) async {
         final apiClient = _MockCoffeeApiClient();
         final saveCubit = _MockSaveImageCubit();
-
-        when(() => saveCubit.state).thenReturn(const SaveImageState());
-
         final controller = StreamController<SaveImageState>.broadcast();
         addTearDown(controller.close);
 
-        when(() => saveCubit.stream).thenAnswer((_) => controller.stream);
+        whenListen(
+          saveCubit,
+          controller.stream,
+          initialState: const SaveImageState(),
+        );
 
         when(() => saveCubit.save(any<String>())).thenAnswer((_) async {});
 
@@ -184,11 +188,11 @@ void main() {
         final apiClient = _MockCoffeeApiClient();
         final saveCubit = _MockSaveImageCubit();
 
-        when(() => saveCubit.state).thenReturn(const SaveImageState());
-
-        when(
-          () => saveCubit.stream,
-        ).thenAnswer((_) => const Stream<SaveImageState>.empty());
+        whenListen(
+          saveCubit,
+          const Stream<SaveImageState>.empty(),
+          initialState: const SaveImageState(),
+        );
 
         when(apiClient.getRandomImageUrl).thenAnswer((_) async {
           await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -220,7 +224,7 @@ void main() {
         await tester.pump();
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('coffeeImage')), findsOneWidget);
+
         final image = tester.widget<Image>(
           find.byKey(const Key('coffeeImage')),
         );

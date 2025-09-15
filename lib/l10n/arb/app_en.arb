@@ -31,5 +31,33 @@
   "saveFailureMessage": "Failed to save image.",
   "@saveFailureMessage": {
     "description": "Message shown when image saving fails"
+  },
+  "saveDownloadFailureMessage": "Could not download the image. Please try again.",
+  "@saveDownloadFailureMessage": {
+    "description": "Message shown when image download fails."
+  },
+  "saveSaveFailureMessage": "Could not save image. Please check storage permissions.",
+  "@saveSaveFailureMessage": {
+    "description": "Message shown when saving image fails due to permissions."
+  },
+  "saveUnknownFailureMessage": "An unexpected error occurred.",
+  "@saveUnknownFailureMessage": {
+    "description": "Message shown when an unknown error occurs while saving image."
+  },
+  "loadMalformedMessage": "Malformed response.",
+  "@loadMalformedMessage": {
+    "description": "Message shown when the API response is malformed."
+  },
+  "loadStatusMessage": "Unexpected status.",
+  "@loadStatusMessage": {
+    "description": "Message shown when the API response status is unexpected."
+  },
+  "loadNetworkMessage": "Something went wrong. Please check your internet connection.",
+  "@loadNetworkMessage": {
+    "description": "Message shown when there is a network error while loading."
+  },
+  "loadUnexpectedMessage": "Unexpected error.",
+  "@loadUnexpectedMessage": {
+    "description": "Message shown when an unexpected error occurs while loading."
   }
 }

@@ -3,6 +3,6 @@ import 'package:cute_cuppas/bootstrap.dart';
 
 void main() {
   bootstrap(
-    ({required apiClient}) => App(apiClient: apiClient),
+    ({required dio}) => App(dio: dio),
   );
 }
