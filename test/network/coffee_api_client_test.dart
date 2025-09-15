@@ -104,9 +104,11 @@ void main() {
       );
     });
 
-    test('CoffeeApiException toString contains message', () {
-      final exception = CoffeeApiException('test message');
-      expect(exception.toString(), contains('test message'));
+    group('CoffeeApiException', () {
+      test('toString contains message', () {
+        final exception = CoffeeApiException('test message');
+        expect(exception.toString(), contains('test message'));
+      });
     });
   });
 }

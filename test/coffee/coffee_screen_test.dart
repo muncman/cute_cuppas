@@ -1,6 +1,8 @@
+import 'package:cute_cuppas/coffee/coffee_cubit.dart';
 import 'package:cute_cuppas/coffee/coffee_screen.dart';
 import 'package:cute_cuppas/network/coffee_api_client.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -14,7 +16,15 @@ void main() {
     when(
       client.getRandomImageUrl,
     ).thenAnswer((_) async => 'https://vgv.com/coffee.jpg');
-    await tester.pumpApp(CoffeeScreen(client: client));
+    await tester.pumpApp(
+      BlocProvider(
+        create: (_) => CoffeeCubit(
+          client: client,
+          loadFailureMessage: 'Failed to load',
+        ),
+        child: const CoffeeScreen(),
+      ),
+    );
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('coffeeImage')), findsOneWidget);
@@ -25,7 +35,15 @@ void main() {
     when(
       client.getRandomImageUrl,
     ).thenThrow(CoffeeApiException('sorry'));
-    await tester.pumpApp(CoffeeScreen(client: client));
+    await tester.pumpApp(
+      BlocProvider(
+        create: (_) => CoffeeCubit(
+          client: client,
+          loadFailureMessage: 'Failed to load',
+        ),
+        child: const CoffeeScreen(),
+      ),
+    );
     await tester.pump();
     expect(find.textContaining('Failed to load'), findsOneWidget);
     expect(find.byKey(const Key('retryButton')), findsOneWidget);

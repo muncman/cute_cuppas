@@ -1,7 +1,9 @@
+import 'package:cute_cuppas/coffee/coffee_cubit.dart';
 import 'package:cute_cuppas/coffee/coffee_screen.dart';
 import 'package:cute_cuppas/l10n/l10n.dart';
 import 'package:cute_cuppas/network/coffee_api_client.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class App extends StatelessWidget {
   const App({
@@ -34,7 +36,18 @@ class App extends StatelessWidget {
           orElse: () => const Locale('en'),
         );
       },
-      home: CoffeeScreen(client: apiClient),
+      home: Builder(
+        builder: (context) {
+          final l10n = AppLocalizations.of(context);
+          return BlocProvider(
+            create: (_) => CoffeeCubit(
+              client: apiClient,
+              loadFailureMessage: l10n.loadFailureMessage,
+            ),
+            child: const CoffeeScreen(),
+          );
+        },
+      ),
     );
   }
 }
