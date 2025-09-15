@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:cute_cuppas/network/coffee_api_client.dart';
+import 'package:cute_cuppas/services/coffee_api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 

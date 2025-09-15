@@ -1,7 +1,7 @@
 import 'package:cute_cuppas/coffee/coffee_cubit.dart';
 import 'package:cute_cuppas/coffee/coffee_screen.dart';
 import 'package:cute_cuppas/l10n/l10n.dart';
-import 'package:cute_cuppas/network/coffee_api_client.dart';
+import 'package:cute_cuppas/services/coffee_api_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

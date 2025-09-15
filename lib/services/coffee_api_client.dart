@@ -31,12 +31,12 @@ class CoffeeApiClient {
       }
 
       throw CoffeeApiException('Unexpected status: ${response.statusCode}.');
-    } on DioException catch (e) {
-      throw CoffeeApiException(e.message ?? 'Network error.');
+    } on DioException catch (dioException) {
+      throw CoffeeApiException(dioException.message ?? 'Network error.');
     } on CoffeeApiException {
       rethrow;
-    } catch (e) {
-      throw CoffeeApiException('Unknown error: $e');
+    } catch (exception) {
+      throw CoffeeApiException('Unknown error: $exception');
     }
   }
 }

@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:cute_cuppas/network/coffee_api_client.dart';
+import 'package:cute_cuppas/services/coffee_api_client.dart';
 import 'package:equatable/equatable.dart';
 
 class CoffeeState extends Equatable {

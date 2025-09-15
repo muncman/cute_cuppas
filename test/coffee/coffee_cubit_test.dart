@@ -1,5 +1,5 @@
 import 'package:cute_cuppas/coffee/coffee_cubit.dart';
-import 'package:cute_cuppas/network/coffee_api_client.dart';
+import 'package:cute_cuppas/services/coffee_api_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class MockCoffeeApiClient implements CoffeeApiClient {
