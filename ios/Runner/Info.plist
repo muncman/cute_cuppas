@@ -52,5 +52,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Cute Cuppas requires access to the photo library to save your favorite coffee images.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Cute Cuppas requires access to the photo library to save your favorite coffee images.</string>
 </dict>
 </plist>
