@@ -10,6 +10,29 @@ A Very Good Project created by Very Good CLI.
 
 ---
 
+## About _Cute Cuppas_
+
+**Welcome!**
+
+This is a coding exercise to display random coffee photos and allow the user to save off the ones they like. 
+
+It's been a long while since I coded in Flutter, but I tried to be thorough. 🧐 Still, there were _many_ things I did not spend time on, including --but not limited to-- a Welcome or About page, integration and golden tests, in-app persistence with a tab bar to see saved images, and a more original design. In the end, I think it is good enough to have a conversation about. ✅ 
+
+### Dependencies
+
+- [Very Good CLI](https://cli.vgv.dev/) to generate the initial app
+- [Coffee API](https://coffee.alexflipnote.dev) for the images
+- [Dio](https://pub.dev/packages/dio) for networking
+- [BLoC](https://pub.dev/packages/bloc) (cubits) for business logic / state machine
+    - And related packages: [flutter_bloc](https://pub.dev/packages/flutter_bloc), [bloc_test](https://pub.dev/packages/bloc_test)
+- [gal](https://pub.dev/packages/gal) for interacting with platform-specific photo libraries/galleries
+- [equatable](https://pub.dev/packages/equatable) to make my life easier
+- [intl](https://pub.dev/packages/intl) (with ARB files, and the path laid down by the VGV CLI) for localization of user-facing strings
+- [mocktail](https://pub.dev/packages/mocktail) to help with testing
+- [Very Good Analysis](https://pub.dev/packages/very_good_analysis) to keep me out of (too much) trouble
+
+---
+
 ## Getting Started 🚀
 
 This project contains 3 flavors:
@@ -31,7 +54,7 @@ $ flutter run --flavor staging --target lib/main_staging.dart
 $ flutter run --flavor production --target lib/main_production.dart
 ```
 
-_\*Cute Cuppas works on iOS, Android, Web, and Windows._
+_\***Cute Cuppas** works on iOS and Android._
 
 ---
 
@@ -62,23 +85,6 @@ This project relies on [flutter_localizations][flutter_localizations_link] and f
 ### Adding Strings
 
 1. To add a new localizable string, open the `app_en.arb` file at `lib/l10n/arb/app_en.arb`.
-
-.
-.
-.
-.
-.
-.
-
-# TODO: UPDATE ALL OF THIS.
-
-.
-.
-.
-.
-.
-.
-.
 
 ```arb
 {
